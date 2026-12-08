@@ -1,0 +1,34 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadPatientData",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:Query"
+      ],
+      "Resource": "arn:aws:dynamodb:ap-southeast-1:ACCOUNT-ID:table/PatientMonitoringData"
+    },
+    {
+      "Sid": "ReadWriteApplicationQueue",
+      "Effect": "Allow",
+      "Action": [
+        "sqs:ReceiveMessage",
+        "sqs:DeleteMessage",
+        "sqs:GetQueueAttributes",
+        "sqs:SendMessage"
+      ],
+      "Resource": "arn:aws:sqs:ap-southeast-1:ACCOUNT-ID:CHA-ProcessingQueue"
+    },
+    {
+      "Sid": "WriteHealthcareDataToS3",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject"
+      ],
+      "Resource": "arn:aws:s3:::cha-healthcare-data/*"
+    }
+  ]
+}
+
